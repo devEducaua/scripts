@@ -1,0 +1,19 @@
+#!/bin/sh
+
+cd ~/projects/
+
+session="main"
+
+exists=$(tmux list-sessions | grep "$session")
+
+if [ "$exists" == "" ]; then
+
+    tmux new-session -d -s "$session"
+
+    tmux send-keys -t "$session":1 'nvim .' C-m
+
+    tmux new-window -t "$session":2
+
+fi
+
+tmux attach-session -t "$session":1
